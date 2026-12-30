@@ -156,28 +156,19 @@ dialog img{padding:12px 12px 0}
 .home .main{padding-block:14px}
 }
 
-/* about */
-.about{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;width:86%;max-width:1240px;margin:0 auto;padding:40px 0 72px}
-.bio{align-self:start;font-size:23px;line-height:1.5}
-.bio h2{font-size:48px;line-height:1.1}
-.bio p{max-width:26em;margin:24px 0 0}
-.bio .who{margin-top:8px;color:#5c5c5c}
-.bio ul{margin-top:28px}
-.bio li a{display:inline-block;padding:7px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.bio li a:hover{text-decoration-thickness:2px}
+/* about: round portrait, logo and text, all centered */
+.about{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 28px 72px;text-align:center;font-size:21px;line-height:1.5}
+.about img{width:260px;height:260px;border-radius:50%}
+.about h2{width:190px;margin-top:24px}
+.about svg{display:block;width:100%;height:auto}
+.about p{max-width:24em;margin:20px 0 0;text-wrap:balance}
+.about .who{margin-top:14px;font-size:17px;color:#5c5c5c}
+.about ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:24px}
+.about li a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.about li a:hover{text-decoration-thickness:2px}
 @media (max-width:640px){
-.about{grid-template-columns:1fr;gap:24px;width:92%;padding:20px 0 40px}
-.bio{font-size:19px}
-.bio h2{font-size:36px}
-.bio p{margin-top:16px}
-}
-
-/* archive: round portrait, logo under it */
-.me{display:flex;flex-direction:column;align-items:center;gap:20px;padding:44px 28px 20px}
-.me img{width:240px;height:240px;border-radius:50%;object-fit:cover}
-.me svg{display:block;width:170px;height:auto}
-@media (max-width:640px){
-.me{gap:16px;padding:28px 16px 12px}
-.me img{width:180px;height:180px}
-.me svg{width:140px}
+.about{padding:32px 16px 48px;font-size:18px}
+.about img{width:200px;height:200px}
+.about h2{width:150px;margin-top:18px}
+.about .who{font-size:16px}
 }
