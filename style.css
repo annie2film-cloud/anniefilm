@@ -175,3 +175,10 @@ dialog img{padding:12px 12px 0}
 
 /* menu: small login link at the end */
 .menu .log{display:inline-block;margin-top:20px;padding:12px 0;font-size:15px;color:#5c5c5c}
+
+/* end of a post: small portrait and logo */
+.sign{display:flex;flex-direction:column;align-items:center;gap:10px;align-self:center;padding:8px 16px 48px}
+.post:has(+.sign){flex:none;padding-bottom:40px}
+.sign+.turn{margin-top:auto}
+.sign img{width:72px;height:72px;border-radius:50%}
+.sign svg{display:block;width:92px;height:auto}
