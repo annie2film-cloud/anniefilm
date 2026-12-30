@@ -1,0 +1,11 @@
+title: anniefilm
+timezone: Asia/Seoul
+future: true
+permalink: /archive/:year:month:day-:title.html
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }

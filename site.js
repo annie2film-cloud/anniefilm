@@ -1,10 +1,11 @@
-// phone menu
+// menu button
 document.documentElement.classList.add('js');
 const plus = document.querySelector('.plus'), top_ = document.querySelector('.top');
-const menu = (open) => { top_.classList.toggle('open', open); plus.setAttribute('aria-expanded', open); };
+const menu = (open) => { top_.classList.toggle('open', open); plus.setAttribute('aria-expanded', open); document.documentElement.classList.toggle('lock', open); };
 plus.addEventListener('click', () => menu(!top_.classList.contains('open')));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && top_.classList.contains('open')) { menu(false); plus.focus(); } });
 
-// home: filter by category, kept in the address so it can be linked
+// projects: filter by category, kept in the address so it can be linked
 const wall = document.getElementById('wall');
 if (wall) {
   const links = [...document.querySelectorAll('.cats a')];
