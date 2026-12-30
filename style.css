@@ -171,3 +171,13 @@ dialog img{padding:12px 12px 0}
 .bio h2{font-size:36px}
 .bio p{margin-top:16px}
 }
+
+/* archive: round portrait, logo under it */
+.me{display:flex;flex-direction:column;align-items:center;gap:20px;padding:44px 28px 20px}
+.me img{width:240px;height:240px;border-radius:50%;object-fit:cover}
+.me svg{display:block;width:170px;height:auto}
+@media (max-width:640px){
+.me{gap:16px;padding:28px 16px 12px}
+.me img{width:180px;height:180px}
+.me svg{width:140px}
+}
