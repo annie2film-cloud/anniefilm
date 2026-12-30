@@ -11,11 +11,22 @@ if (list) (async () => {
     if (!all.length) return say(list, 'No posts yet.');
     list.replaceChildren(el('ul', {}, ...all.map((p) => {
       const a = el('a', { href: 'post.html?id=' + encodeURIComponent(p.id) }, day(p.date), el('span', { textContent: p.title }));
-      if (p.thumb) a.append(el('img', { src: p.thumb, alt: '' }));
+      if (p.thumb) { const img = el('img', { alt: '' }); img.onload = () => whole(p.id, img); img.src = p.thumb; a.append(img); }
       return el('li', {}, a);
     })));
   } catch { say(list, 'Could not load the posts. Please try again.'); }
 })();
+
+// list photos saved before were cut to 672 x 456: show the uncut photo of the post instead
+async function whole(id, img) {
+  img.onload = null;
+  if (img.naturalWidth !== 672 || img.naturalHeight !== 456) return;
+  try {
+    const p = read(await (await fetch(`${API}/posts/${id}`)).json());
+    const pid = /data-id="([\w-]+)"[^>]*data-cover/.exec(p.html || '')?.[1] || p.photos?.[0]?.split(' ')[0];
+    if (pid) img.src = await photo(pid);
+  } catch {}
+}
 
 if (post) (async () => {
   const id = new URLSearchParams(location.search).get('id') || '';
