@@ -74,3 +74,6 @@ if (shots.length && window.HTMLDialogElement) {
     x0 = null;
   });
 }
+
+// signed in as admin on this device: the menu link opens the writing page
+try { if (localStorage.getItem('annie-admin')) document.querySelector('.log').textContent = 'Write'; } catch {}

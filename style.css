@@ -172,3 +172,6 @@ dialog img{padding:12px 12px 0}
 .about h2{width:150px;margin-top:18px}
 .about .who{font-size:16px}
 }
+
+/* menu: small login link at the end */
+.menu .log{display:inline-block;margin-top:20px;padding:12px 0;font-size:15px;color:#5c5c5c}
