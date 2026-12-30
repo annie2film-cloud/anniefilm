@@ -224,3 +224,41 @@ dialog img{padding:12px 12px 0}
 .grid .cover img{outline:3px solid #000}
 
 .title a[hidden]+a:not([hidden])::before{content:'·';color:#000;display:inline-block;margin:0 .32em}
+
+/* post text: formatting */
+.text figure{margin:28px 0}
+.text>figure:first-child{margin-top:0}
+.text figure.small,.pad figure[data-small]{width:60%;margin-inline:auto}
+.text font[size="2"]{font-size:14px}
+.text font[size="3"]{font-size:17px}
+.text font[size="5"]{font-size:22px;line-height:1.6}
+.text font[size="6"]{font-size:30px;line-height:1.4}
+.text blockquote{margin:28px 0;padding:2px 0 2px 20px;border-left:2px solid #000}
+.text blockquote p:last-child{margin:0}
+.text hr{width:80px;margin:40px auto;border:0;border-top:1px solid #000}
+.text ul,.text ol{margin:0 0 1.3em;padding-left:1.3em}
+.text ul{list-style:disc}.text ol{list-style:decimal}
+/* writing: toolbar and page */
+.tools{position:sticky;top:var(--top,130px);z-index:2;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 0;background:#fff;border-top:1px solid #000;border-bottom:1px solid #000}
+.tools span{display:flex}
+.tools button,.pad .on button{min-width:40px;height:40px;padding:0 8px;border:0;background:none;color:#000;font:inherit;cursor:pointer}
+.tools button{display:flex;align-items:center;justify-content:center}
+.tools .wide{padding:0 14px;background:#000;color:#fff;font-weight:600}
+.tools button:not(.wide):hover{background:#eee}
+.tools button[aria-pressed=true]{background:#000;color:#fff}
+.tools font[size="2"]{font-size:12px}.tools font[size="3"]{font-size:16px}.tools font[size="5"]{font-size:20px}.tools font[size="6"]{font-size:25px}
+.tools svg{fill:none}
+.dot{display:block;width:18px;height:18px;border-radius:50%}
+.pad{position:relative;min-height:46vh;padding:24px 0 40px;outline:none}
+.pad:focus-visible{outline:none}
+.pad p{min-height:1.85em}
+.pad.empty::before{content:attr(data-hint);position:absolute;color:#767676;pointer-events:none}
+.pad .on{display:flex;flex-wrap:wrap;border:1px solid #000;border-bottom:0;background:#fff;font-size:15px;line-height:1.4;user-select:none}
+.pad .on button{flex:1;padding:0 4px;white-space:nowrap}
+.pad .on button+button{border-left:1px solid #ccc}
+.pad .on [aria-pressed=true]{background:#000;color:#fff}
+@media (max-width:640px){
+.tools{gap:2px 8px}
+.tools button{min-width:36px;padding:0 6px}
+.text figure.small,.pad figure[data-small]{width:75%}
+}

@@ -1,4 +1,5 @@
 import { API, read, el, photo, blank, posts, showAdmin } from './data.js';
+import { clean, html } from './rich.js';
 const day = (d) => el('time', { dateTime: d, textContent: d.replaceAll('-', '.') });
 const say = (where, text) => where.replaceChildren(el('p', { className: 'none', textContent: text }));
 showAdmin();
@@ -27,22 +28,17 @@ if (post) (async () => {
     document.title = p.title + ' | anniefilm';
     document.getElementById('title').textContent = p.title;
     document.getElementById('edit').href = 'write.html?id=' + id;
-    const text = el('div', { className: 'text' });
-    for (const part of p.body.split(/\n{2,}/)) {
-      const para = el('p');
-      part.split('\n').forEach((line, i) => {
-        if (i) para.append(el('br'));
-        for (const bit of line.split(/(https?:\/\/[^\s<>"]+)/)) para.append(/^https?:\/\//.test(bit) ? el('a', { href: bit, textContent: bit }) : bit);
-      });
-      text.append(para);
-    }
-    const pics = (p.photos || []).map((s, n) => {
-      const [pid, w, h] = s.split(' ');
-      const img = el('img', { src: blank(w, h), alt: `${p.title}, photo ${n + 1}`, width: +w, height: +h });
-      photo(pid).then((u) => { img.src = u; }, () => img.remove());
-      return img;
-    });
-    post.replaceChildren(day(p.date), ...pics.slice(0, 1), text, ...pics.slice(1));
+    let n = 0;
+    const text = el('div', { className: 'text' }, clean(html(p), (g) => {
+      const { id: pid, w, h, small } = g.dataset; if (!/^[\w-]+$/.test(pid || '')) return null;
+      const img = el('img', { src: blank(+w, +h), alt: `${p.title}, photo ${++n}`, width: +w, height: +h }), f = el('figure', { className: small ? 'small' : '' }, img);
+      photo(pid).then((u) => { img.src = u; }, () => f.remove());
+      return f;
+    }));
+    // plain addresses become links
+    const all = document.createTreeWalker(text, 4), nodes = []; while (all.nextNode()) if (!all.currentNode.parentElement.closest('a')) nodes.push(all.currentNode);
+    for (const t of nodes) if (/https?:\/\//.test(t.data)) t.replaceWith(...t.data.split(/(https?:\/\/[^\s<>"]+)/).map((bit) => /^https?:\/\//.test(bit) ? el('a', { href: bit, textContent: bit }) : bit));
+    post.replaceChildren(day(p.date), text);
   } catch (e) { document.getElementById('title').textContent = 'Archive'; document.getElementById('edit').remove(); say(post, e === 404 ? 'This post does not exist.' : 'Could not load the post. Please try again.'); }
 })();
 
