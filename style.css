@@ -155,3 +155,19 @@ dialog img{padding:12px 12px 0}
 @media (max-width:640px){
 .home .main{padding-block:14px}
 }
+
+/* about */
+.about{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;width:86%;max-width:1240px;margin:0 auto;padding:40px 0 72px}
+.bio{align-self:start;font-size:23px;line-height:1.5}
+.bio h2{font-size:48px;line-height:1.1}
+.bio p{max-width:26em;margin:24px 0 0}
+.bio .who{margin-top:8px;color:#5c5c5c}
+.bio ul{margin-top:28px}
+.bio li a{display:inline-block;padding:7px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.bio li a:hover{text-decoration-thickness:2px}
+@media (max-width:640px){
+.about{grid-template-columns:1fr;gap:24px;width:92%;padding:20px 0 40px}
+.bio{font-size:19px}
+.bio h2{font-size:36px}
+.bio p{margin-top:16px}
+}
