@@ -109,7 +109,7 @@ dialog img{padding:12px 12px 0}
 .posts li{border-bottom:1px solid #000}
 .posts li a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-size:23px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .posts time,.post time{font-size:15px;color:#5c5c5c;font-variant-numeric:tabular-nums}
-.posts img{width:112px;height:112px;object-fit:contain;object-position:right center}
+.posts img{width:112px;height:112px;object-fit:contain;object-position:right center;background:none}
 .none{padding:64px 0;text-align:center;color:#5c5c5c}
 .title h1{word-break:keep-all;overflow-wrap:anywhere}
 .post{max-width:776px}
