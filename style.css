@@ -114,6 +114,7 @@ dialog img{padding:12px 12px 0}
 .title h1{word-break:keep-all;overflow-wrap:anywhere}
 .post{max-width:776px}
 .post>img{margin-top:20px}
+.text p:empty{display:none}
 .text{padding-top:20px;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
 .text p{margin:0 0 1.3em}
 .text a{text-decoration:underline;text-underline-offset:4px}
@@ -124,8 +125,16 @@ dialog img{padding:12px 12px 0}
 .write :is(input,textarea):focus-visible{outline:2px solid #000;outline-offset:1px}
 .btn{display:inline-block;padding:12px 20px;border:1px solid #000;background:#fff;color:#000;font:600 16px/1.4 inherit;font-family:inherit;cursor:pointer}
 .main-btn{background:#000;color:#fff}
-.step{margin-bottom:24px;padding:16px;border:1px solid #000;word-break:keep-all}
-.step p{margin:0 0 12px}.step a+p{margin:14px 0 0}
+.btn:disabled{opacity:.5;cursor:default}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.thumbs:empty{display:none}
+.thumbs img{width:112px;height:112px;object-fit:cover}
+.thumbs button,.mine button{min-height:44px;padding:0 6px;border:0;background:none;color:#000;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.write h2{margin-top:48px;font-weight:600}
+.mine{margin:8px 0 28px}
+.mine li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #000}
+.mine span{flex:1;min-width:0;overflow-wrap:anywhere;padding:10px 0}
+.help a{text-decoration:underline;text-underline-offset:4px}
 .help{word-break:keep-all;color:#444}
 @media (max-width:640px){
 .posts,.post,.write{padding:12px 16px 48px}
