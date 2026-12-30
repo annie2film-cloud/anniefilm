@@ -24,10 +24,9 @@ export function gate(ready) {
   });
 }
 // one stored photo may be at most 1 MB
-export const draw = (b, side, q, crop) => {
+export const draw = (b, side, q) => {
   const c = document.createElement('canvas'), g = c.getContext('2d');
-  if (crop) { c.width = 672; c.height = 456; const k = Math.max(c.width / b.width, c.height / b.height); g.drawImage(b, (c.width - b.width * k) / 2, (c.height - b.height * k) / 2, b.width * k, b.height * k); }
-  else { const k = Math.min(1, side / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); g.drawImage(b, 0, 0, c.width, c.height); }
+  const k = Math.min(1, side / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); g.drawImage(b, 0, 0, c.width, c.height);
   return { data: c.toDataURL('image/jpeg', q), w: c.width, h: c.height };
 };
 const fit = (b, steps, max) => { for (const [side, q] of steps) { const r = draw(b, side, q); if (r.data.length < max) return r; } throw 'big'; };

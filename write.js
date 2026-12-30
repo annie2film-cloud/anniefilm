@@ -175,7 +175,7 @@ form.addEventListener('submit', async (e) => {
     help.textContent = '저장하고 있습니다.';
     const lead = pics.get((figs.find((g) => g.dataset.cover) || figs[0])?.dataset.key);
     let thumb = '';
-    if (lead) { lead.data ||= await onePhoto(lead.id); thumb = draw(await createImageBitmap(await (await fetch(lead.data)).blob()), 0, .74, true).data; }
+    if (lead) { lead.data ||= await onePhoto(lead.id); thumb = draw(await createImageBitmap(await (await fetch(lead.data)).blob()), 720, .76).data; }
     const page = text((g) => {
       const x = pics.get(g.dataset.key); if (!x) return null;
       const t = document.createElement('template'); t.innerHTML = fig(x.id, x.w, x.h, (g.dataset.small ? ' data-small="1"' : '') + (g.dataset.cover ? ' data-cover="1"' : '')); return t.content;
