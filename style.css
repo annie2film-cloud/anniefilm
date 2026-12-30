@@ -182,3 +182,45 @@ dialog img{padding:12px 12px 0}
 .sign+.turn{margin-top:auto}
 .sign img{width:72px;height:72px;border-radius:50%}
 .sign svg{display:block;width:92px;height:auto}
+
+/* end of a post: three other posts */
+.more{width:100%;max-width:1040px;margin:0 auto;padding:28px 28px 56px;border-top:1px solid #000}
+.more h2{margin-bottom:18px;font-size:23px}
+.more ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.more a{display:block}
+.more img,.nopic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#eee}
+.more .name{padding-top:10px;font-size:17px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.more time{font-size:14px;color:#5c5c5c}
+.more+.turn{margin-top:auto}
+/* admin: edit projects */
+.title a+a{color:#767676}
+.title a:not([hidden])+a::before{content:'·';color:#000;display:inline-block;margin:0 .32em}
+.log+.log{margin-left:22px}
+.cats a.admin{color:#000;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.write select{display:block;width:100%;height:55px;margin-top:8px;padding:0 12px;border:1px solid #000;border-radius:0;background:#fff;color:#000;font:inherit;font-weight:400;font-size:17px}
+.edit{max-width:1040px}
+.mine .off span{color:#767676}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px 16px;margin:8px 0 24px}
+.grid img{height:180px;object-fit:contain;background:#f2f2f2}
+.grid .pick{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:400}
+.grid .pick input{width:20px;height:20px;margin:0;accent-color:#000}
+.grid div{display:flex;gap:2px}
+.grid button{flex:1;min-width:44px;min-height:44px;padding:0 4px;border:1px solid #000;background:#fff;color:#000;font:inherit;cursor:pointer}
+.grid button:disabled{color:#949494;border-color:#ccc;cursor:default}
+.bar{position:sticky;bottom:58px;z-index:1;padding:14px 0;background:#fff;border-top:1px solid #000}
+.bar .help{margin:8px 0 0}.bar .help:empty{display:none}
+@media (max-width:640px){
+.more{padding:22px 16px 36px}
+.more ul{grid-template-columns:1fr;gap:16px}
+.more a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-content:center}
+.more img,.nopic{grid-row:1/3}
+.more .name{padding:0;align-self:end}
+.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 12px}
+.grid button{min-width:0}
+.bar{bottom:50px}
+.bar .btn{padding-inline:14px}
+}
+.grid .pick+.pick{min-height:36px}
+.grid .cover img{outline:3px solid #000}
+
+.title a[hidden]+a:not([hidden])::before{content:'·';color:#000;display:inline-block;margin:0 .32em}

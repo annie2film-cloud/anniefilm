@@ -15,8 +15,9 @@ if (wall) {
     for (const a of links) a.dataset.cat === cat ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     for (const c of wall.querySelectorAll('.cell')) c.hidden = cat !== 'all' && c.dataset.cat !== cat;
   };
-  for (const a of [...links, ...wall.querySelectorAll('.tag')]) a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.cats a, .tag');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     try { history.pushState(null, '', a.dataset.cat === 'all' ? location.pathname : '#' + a.dataset.cat); } catch { location.hash = a.dataset.cat; }
     show();
@@ -25,12 +26,14 @@ if (wall) {
   });
   addEventListener('popstate', show);
   addEventListener('hashchange', show);
+  document.addEventListener('annie:wall', show);
   show();
 }
 
 // project: full-size viewer
-const shots = [...document.querySelectorAll('.shot')];
-if (shots.length && window.HTMLDialogElement) {
+let shots = [];
+const roll = document.querySelector('.roll');
+if (roll && window.HTMLDialogElement) {
   const box = document.createElement('dialog');
   box.setAttribute('aria-label', 'Photo viewer');
   box.innerHTML = '<img alt=""><div class="ctl"><button type="button">Prev</button><span aria-live="polite"></span><button type="button">Next</button><button type="button">Close</button></div>';
@@ -40,18 +43,22 @@ if (shots.length && window.HTMLDialogElement) {
   let at = 0;
   const go = (n) => {
     at = (n + shots.length) % shots.length;
-    img.src = shots[at].href;
+    const s = shots[at];
+    img.removeAttribute('src');
+    if (s.load) s.load().then((u) => { if (shots[at] === s) img.src = u; }, () => {}); else img.src = s.href;
     img.alt = shots[at].querySelector('img').alt;
     count.textContent = at + 1 + ' / ' + shots.length;
-    for (const d of [1, -1]) new Image().src = shots[(at + d + shots.length) % shots.length].href;
+    for (const d of [1, -1]) { const n = shots[(at + d + shots.length) % shots.length]; n.load ? n.load().catch(() => {}) : new Image().src = n.href; }
   };
-  shots.forEach((s, n) => s.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  roll.addEventListener('click', (e) => {
+    const s = e.target.closest('.shot');
+    if (!s || ((e.metaKey || e.ctrlKey || e.shiftKey) && !s.load)) return;
     e.preventDefault();
-    go(n);
+    shots = [...roll.querySelectorAll('.shot')];
+    go(shots.indexOf(s));
     box.showModal();
     document.documentElement.classList.add('lock');
-  }));
+  });
   prev.onclick = () => go(at - 1);
   next.onclick = () => go(at + 1);
   close.onclick = () => box.close();
@@ -75,5 +82,11 @@ if (shots.length && window.HTMLDialogElement) {
   });
 }
 
-// signed in as admin on this device: the menu link opens the writing page
-try { if (localStorage.getItem('annie-admin')) document.querySelector('.log').textContent = 'Write'; } catch {}
+// signed in as admin on this device: the menu ends with the two admin pages
+try {
+  if (localStorage.getItem('annie-admin')) {
+    const log = document.querySelector('.log'), edit = log.cloneNode();
+    log.textContent = 'Write'; edit.textContent = 'Edit projects'; edit.href = log.getAttribute('href').replace('write', 'edit');
+    log.after(edit);
+  }
+} catch {}

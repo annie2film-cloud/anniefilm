@@ -1,24 +1,14 @@
-// public pages: read posts straight from the database, nothing else to download
-const API = 'https://firestore.googleapis.com/v1/projects/anniefilm-cloud/databases/(default)/documents';
-const val = (v) => v === undefined ? undefined : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? +v.integerValue : 'arrayValue' in v ? (v.arrayValue.values || []).map(val) : undefined;
-const read = (d) => Object.fromEntries([['id', d.name.split('/').pop()], ...Object.entries(d.fields || {}).map(([k, v]) => [k, val(v)])]);
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+import { API, read, el, photo, blank, posts, showAdmin } from './data.js';
 const day = (d) => el('time', { dateTime: d, textContent: d.replaceAll('-', '.') });
-try { if (localStorage.getItem('annie-admin')) for (const a of document.querySelectorAll('.admin')) a.hidden = false; } catch {}
-
-const list = document.getElementById('posts'), post = document.getElementById('post');
 const say = (where, text) => where.replaceChildren(el('p', { className: 'none', textContent: text }));
+showAdmin();
+const list = document.getElementById('posts'), post = document.getElementById('post');
 
 if (list) (async () => {
   try {
-    const r = await fetch(API + ':runQuery', { method: 'POST', body: JSON.stringify({ structuredQuery: {
-      select: { fields: ['title', 'date', 'thumb', 'created'].map((f) => ({ fieldPath: f })) },
-      from: [{ collectionId: 'posts' }], orderBy: [{ field: { fieldPath: 'date' }, direction: 'DESCENDING' }] } }) });
-    if (!r.ok) throw r.status;
-    const posts = (await r.json()).filter((x) => x.document).map((x) => read(x.document));
-    posts.sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
-    if (!posts.length) return say(list, 'No posts yet.');
-    list.replaceChildren(el('ul', {}, ...posts.map((p) => {
+    const all = await posts();
+    if (!all.length) return say(list, 'No posts yet.');
+    list.replaceChildren(el('ul', {}, ...all.map((p) => {
       const a = el('a', { href: 'post.html?id=' + encodeURIComponent(p.id) }, day(p.date), el('span', { textContent: p.title }));
       if (p.thumb) a.append(el('img', { src: p.thumb, alt: '' }));
       return el('li', {}, a);
@@ -28,6 +18,7 @@ if (list) (async () => {
 
 if (post) (async () => {
   const id = new URLSearchParams(location.search).get('id') || '';
+  more(id);
   try {
     if (!/^[\w-]+$/.test(id)) throw 404;
     const r = await fetch(`${API}/posts/${id}`);
@@ -35,7 +26,7 @@ if (post) (async () => {
     const p = read(await r.json());
     document.title = p.title + ' | anniefilm';
     document.getElementById('title').textContent = p.title;
-    const edit = document.getElementById('edit'); edit.href = 'write.html?id=' + id;
+    document.getElementById('edit').href = 'write.html?id=' + id;
     const text = el('div', { className: 'text' });
     for (const part of p.body.split(/\n{2,}/)) {
       const para = el('p');
@@ -47,10 +38,22 @@ if (post) (async () => {
     }
     const pics = (p.photos || []).map((s, n) => {
       const [pid, w, h] = s.split(' ');
-      const img = el('img', { alt: `${p.title}, photo ${n + 1}`, width: +w, height: +h });
-      fetch(`${API}/photos/${pid}`).then((x) => x.json()).then((d) => { img.src = val(d.fields.data); }).catch(() => img.remove());
+      const img = el('img', { src: blank(w, h), alt: `${p.title}, photo ${n + 1}`, width: +w, height: +h });
+      photo(pid).then((u) => { img.src = u; }, () => img.remove());
       return img;
     });
     post.replaceChildren(day(p.date), ...pics.slice(0, 1), text, ...pics.slice(1));
-  } catch (e) { document.getElementById('title').textContent = 'Archive'; say(post, e === 404 ? 'This post does not exist.' : 'Could not load the post. Please try again.'); }
+  } catch (e) { document.getElementById('title').textContent = 'Archive'; document.getElementById('edit').remove(); say(post, e === 404 ? 'This post does not exist.' : 'Could not load the post. Please try again.'); }
 })();
+
+// three other recent posts under the one being read
+async function more(id) {
+  try {
+    const others = (await posts(4)).filter((p) => p.id !== id).slice(0, 3);
+    if (!others.length) return;
+    const box = document.getElementById('more');
+    box.append(el('h2', { textContent: 'More posts' }), el('ul', {}, ...others.map((p) => el('li', {}, el('a', { href: 'post.html?id=' + encodeURIComponent(p.id) },
+      p.thumb ? el('img', { src: p.thumb, alt: '' }) : el('span', { className: 'nopic' }), el('span', { className: 'name', textContent: p.title }), day(p.date))))));
+    box.hidden = false;
+  } catch {}
+}

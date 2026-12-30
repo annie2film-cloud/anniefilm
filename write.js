@@ -1,30 +1,14 @@
-import { login, logout, onUser, isAdmin, allPosts, onePhoto, save, remove } from './firebase.js';
+import { gate, draw, shrink, open as bitmap } from './admin.js';
+import { allPosts, onePhoto, save, remove } from './firebase.js';
 const $ = (id) => document.getElementById(id);
-const gate = $('gate'), note = $('note'), desk = $('desk'), form = $('write'), help = $('help'), thumbs = $('thumbs'), mine = $('mine');
+const form = $('write'), help = $('help'), thumbs = $('thumbs'), mine = $('mine');
 const f = form.elements, pad = (n) => String(n).padStart(2, '0'), DRAFT = 'annie-draft';
-const flag = (on) => { try { on ? localStorage.setItem('annie-admin', '1') : localStorage.removeItem('annie-admin'); } catch {} };
 const draft = (d) => { try { d === undefined ? localStorage.removeItem(DRAFT) : localStorage.setItem(DRAFT, JSON.stringify(d)); } catch {} };
 let editing = null, pics = [], posts = [], busy = false;
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
-$('in').onclick = async () => {
-  note.textContent = '';
-  try { await login(); } catch (e) {
-    note.textContent = e.code === 'auth/popup-blocked' ? '로그인 창이 막혔습니다. 팝업을 허용한 뒤 다시 눌러주세요.'
-      : /popup-closed|cancelled/.test(e.code) ? '로그인이 취소되었습니다.' : '로그인하지 못했습니다. 잠시 뒤 다시 해주세요.';
-  }
-};
-for (const b of document.querySelectorAll('.out')) b.onclick = () => logout();
-
-onUser(async (user) => {
-  desk.hidden = true; gate.hidden = false; $('in').hidden = !!user; $('gate-out').hidden = !user;
-  if (!user) { flag(false); return; }
-  note.textContent = '확인하고 있습니다.';
-  try {
-    if (!await isAdmin()) { flag(false); note.textContent = '관리자 계정이 아니라서 글을 쓸 수 없습니다.'; return; }
-  } catch { note.textContent = '연결하지 못했습니다. 새로고침해 주세요.'; return; }
-  flag(true); note.textContent = ''; gate.hidden = true; desk.hidden = false;
+gate(async () => {
   await refresh();
   const want = posts.find((p) => p.id === new URLSearchParams(location.search).get('id'));
   want ? open(want) : blank();
@@ -80,21 +64,13 @@ function show() {
   }));
 }
 
-// one stored photo may be at most 1 MB
-const draw = (b, side, q, crop) => {
-  const c = document.createElement('canvas'), g = c.getContext('2d');
-  if (crop) { c.width = 336; c.height = 228; const k = Math.max(c.width / b.width, c.height / b.height); g.drawImage(b, (c.width - b.width * k) / 2, (c.height - b.height * k) / 2, b.width * k, b.height * k); }
-  else { const k = Math.min(1, side / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); g.drawImage(b, 0, 0, c.width, c.height); }
-  return { data: c.toDataURL('image/jpeg', q), w: c.width, h: c.height };
-};
-const shrink = (b) => { for (const [side, q] of [[2000, .86], [2000, .78], [1800, .74], [1600, .7], [1400, .64], [1100, .6]]) { const r = draw(b, side, q); if (r.data.length < 950000) return r; } throw 'big'; };
 f.photo.addEventListener('change', async () => {
   const files = [...f.photo.files]; f.photo.value = ''; let bad = 0;
   if (!files.length) return;
   help.textContent = '사진을 준비하고 있습니다.';
   for (const file of files) {
     if (pics.length >= 20) { help.textContent = '사진은 글 하나에 20장까지 넣을 수 있습니다.'; show(); return; }
-    try { pics.push(shrink(await createImageBitmap(file, { imageOrientation: 'from-image' }))); } catch { bad++; }
+    try { pics.push(shrink(await bitmap(file))); } catch { bad++; }
   }
   show(); help.textContent = bad ? `${bad}장은 열 수 없는 형식입니다. JPG나 PNG로 골라주세요.` : '';
 });

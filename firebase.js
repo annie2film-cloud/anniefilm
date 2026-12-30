@@ -12,7 +12,8 @@ export const logout = () => signOut(auth);
 export const onUser = (f) => onAuthStateChanged(auth, f);
 // readable only by the admin account
 export const isAdmin = async () => { try { await getDoc(doc(db, 'admin', 'check')); return true; } catch (e) { if (e.code === 'permission-denied') return false; throw e; } };
-export const allPosts = async () => (await getDocs(collection(db, 'posts'))).docs.map((d) => ({ id: d.id, ...d.data() }));
+export const all = async (kind) => (await getDocs(collection(db, kind))).docs.map((d) => ({ id: d.id, ...d.data() }));
 export const onePhoto = async (id) => (await getDoc(doc(db, 'photos', id))).data()?.data;
 export const save = (kind, id, data) => setDoc(doc(db, kind, id), data);
 export const remove = (kind, id) => deleteDoc(doc(db, kind, id));
+export const allPosts = () => all('posts');
